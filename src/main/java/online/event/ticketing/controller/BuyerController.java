@@ -38,6 +38,12 @@ public class BuyerController {
         List<Buyer> buyers = buyerService.allBuyers();
         return new ResponseEntity<>(buyers, HttpStatus.OK);
     }
+    
+    @GetMapping (value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> buyerById(@PathVariable UUID id) {
+        Buyer buyer = buyerService.buyerById(id);
+        return new ResponseEntity<>(buyer, HttpStatus.OK);
+    }
 
     @DeleteMapping (value = "/delete/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> deleteBuyer(@PathVariable UUID id) {

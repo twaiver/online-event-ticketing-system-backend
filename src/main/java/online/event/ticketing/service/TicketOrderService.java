@@ -51,6 +51,10 @@ public class TicketOrderService {
         return ticketOrders;
     }
 
+    public TicketOrder ticketOrderById(UUID id) {
+        return ticketOrderRepository.findById(id).get();
+    }
+
     public String deleteTicketOrder(UUID id) {
         boolean tick = ticketOrderRepository.existsById(id);
         if (!tick) {

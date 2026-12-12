@@ -38,6 +38,12 @@ public class VenueController {
         return new ResponseEntity<>(venues, HttpStatus.OK);
     }
 
+    @GetMapping (value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> venueById(@PathVariable UUID id) {
+        Venue venue = venueService.venueById(id);
+        return new ResponseEntity<>(venue, HttpStatus.OK);
+    }
+
     @DeleteMapping (value = "/delete/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> deleteVenue(@PathVariable UUID id) {
         String res = venueService.deleteVenue(id);

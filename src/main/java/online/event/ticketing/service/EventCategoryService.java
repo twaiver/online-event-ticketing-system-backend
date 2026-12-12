@@ -27,6 +27,10 @@ public class EventCategoryService {
         return eventCategorys;
     }
 
+    public EventCategory eventById(UUID id) {
+        return eventCategoryRepository.findById(id).get();
+    }
+
     public String deleteEvent(UUID id) {
         boolean eve = eventCategoryRepository.existsById(id);
         if (!eve) {

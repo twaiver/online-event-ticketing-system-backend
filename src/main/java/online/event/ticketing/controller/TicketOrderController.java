@@ -51,6 +51,12 @@ public class TicketOrderController {
         return new ResponseEntity<>(ticketOrders, HttpStatus.OK);
     }
 
+    @GetMapping (value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> ticketById(@PathVariable UUID id) {
+        TicketOrder ticketOrder = ticketOrderService.ticketOrderById(id);
+        return new ResponseEntity<>(ticketOrder, HttpStatus.OK);
+    }
+
     @DeleteMapping (value = "/delete/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> deleteTicketOrder(@PathVariable UUID id) {
         String res = ticketOrderService.deleteTicketOrder(id);

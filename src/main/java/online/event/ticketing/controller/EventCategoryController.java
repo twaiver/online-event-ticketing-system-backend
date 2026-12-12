@@ -38,6 +38,13 @@ public class EventCategoryController {
         return new ResponseEntity<>(eventCategorys, HttpStatus.OK);
     }
 
+
+    @GetMapping (value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> eventById(@PathVariable UUID id) {
+        EventCategory eventCategory = eventCategoryService.eventById(id);
+        return new ResponseEntity<>(eventCategory, HttpStatus.OK);
+    }
+
     @DeleteMapping (value = "/delete/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> deleteEventCategory(@PathVariable UUID id) {
         String res = eventCategoryService.deleteEvent(id);

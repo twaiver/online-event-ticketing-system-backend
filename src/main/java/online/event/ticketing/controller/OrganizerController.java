@@ -40,6 +40,12 @@ public class OrganizerController {
         return new ResponseEntity<>(organizers, HttpStatus.OK);
     }
 
+    @GetMapping (value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> organizerById(@PathVariable UUID id) {
+        Organizer organizer = organizerService.organizerById(id);
+        return new ResponseEntity<>(organizer, HttpStatus.OK);
+    }
+
     @DeleteMapping (value = "/delete/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> deleteOrganizer(@PathVariable UUID id) {
         String res = organizerService.deleteOrganizer(id);
@@ -63,8 +69,10 @@ public class OrganizerController {
     public ResponseEntity<?> addCategory(@PathVariable UUID organizerId, @PathVariable UUID eventCategoryId) {
         String result = organizerService.addEvent(organizerId, eventCategoryId);
 
-        if(result.equals("The organizer with that id does not exist") || result.equals("That event category does not exist")) {
-            return new ResponseEntity<>(result, HttpStatus.valueOf(404));
+        if(result.equals("The organizer with that id does not exist") ) {
+            return new ResponseEntity<>(result, HttpStatus.valueOf(404)); 
+        } else if(result.equals("That event category does not exist")){
+            return new ResponseEntity<>(result, HttpStatus.valueOf(409)); 
         } else if(result.equals("The organizer already has that event category")){
             return new ResponseEntity<>(result, HttpStatus.valueOf(400));
         } else {
@@ -78,7 +86,7 @@ public class OrganizerController {
 
         if(response.equals("The organizer with that id does not exist") || response.equals("The venue with that venueNumber does not exist")) {
             return new ResponseEntity<>(response, HttpStatus.valueOf(404));
-        } else if(response.equals("That venue with is taken by another organizer")){
+        } else if(response.equals("That venue is taken by another organizer")){
             return new ResponseEntity<>(response, HttpStatus.valueOf(409));
         } else {
             return new ResponseEntity<>(response, HttpStatus.OK);

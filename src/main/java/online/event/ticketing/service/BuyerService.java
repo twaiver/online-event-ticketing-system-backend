@@ -32,6 +32,11 @@ public class BuyerService {
         return buyers;
     }
 
+    public Buyer buyerById(UUID id) {
+        return buyerRepository.findById(id).get();
+    }
+    
+
     public String deleteBuyer(UUID id) {
         boolean buy = buyerRepository.existsById(id);
         if (!buy) {

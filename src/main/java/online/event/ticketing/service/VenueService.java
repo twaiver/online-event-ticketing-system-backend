@@ -27,6 +27,11 @@ public class VenueService {
         return venues;
     }
 
+    public Venue venueById(UUID id) {
+        
+        return venueRepository.findById(id).get();
+    }
+
     public String deleteVenue(UUID id) {
         boolean myVen = venueRepository.existsById(id);
         if (!myVen) {

@@ -47,6 +47,14 @@ public class IssuedTicketController {
         return new ResponseEntity<>(all, HttpStatus.OK);
     }
 
+    @GetMapping (value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> issuedById(@PathVariable UUID id) {
+
+        IssuedTicket issued = issuedTicketService.issuedById(id);
+
+        return new ResponseEntity<>(issued, HttpStatus.OK);
+    }
+
     @GetMapping (value = "/buyer/{email}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> findsByEmail(@PathVariable String email) {
 

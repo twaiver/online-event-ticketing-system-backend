@@ -38,6 +38,10 @@ public class OrganizerService {
         return organizers;
     }
 
+    public Organizer organizerById(UUID id) {
+        return organizerRepository.findById(id).get();
+    }
+
     public String deleteOrganizer(UUID id) {
         boolean orga = organizerRepository.existsById(id);
         if (!orga) {
@@ -121,7 +125,7 @@ public class OrganizerService {
                 boolean checkIsTaken = organizerRepository.existsByVenue(venue);
 
                 if(checkIsTaken) {
-                    return "That venue with is taken by another organizer";
+                    return "That venue is taken by another organizer";
                 } else {
                     org.get().setVenue(venue);
                     organizerRepository.save(org.get());

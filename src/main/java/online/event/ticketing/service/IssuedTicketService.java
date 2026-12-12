@@ -49,6 +49,11 @@ public class IssuedTicketService {
         return all;
     }
 
+    public IssuedTicket issuedById(UUID id) {
+        
+        return issuedTicketRepository.findById(id).get();
+    }
+
     public List<IssuedTicket> findByEmail(String email) {
         List<IssuedTicket> result = issuedTicketRepository.findByEmail(email);
         return result;
