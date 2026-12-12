@@ -85,7 +85,7 @@ public class Organizer {
         this.venue = venue;
     }
 
-    public Venue getVeneu() {
+    public Venue getVenue() {
         return venue;
     }
 

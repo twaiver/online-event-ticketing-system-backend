@@ -38,8 +38,8 @@ public class OrganizerService {
         return organizers;
     }
 
-    public Organizer organizerById(UUID id) {
-        return organizerRepository.findById(id).get();
+    public Optional<Organizer> organizerById(UUID id) {
+        return organizerRepository.findById(id);
     }
 
     public String deleteOrganizer(UUID id) {
@@ -69,7 +69,7 @@ public class OrganizerService {
             newOrgani.setFirstName(organizer.getFirstName());
             newOrgani.setLastName(organizer.getLastName());
             newOrgani.setEventCategories(listToSend);
-            newOrgani.setVenue(organizer.getVeneu());
+            newOrgani.setVenue(organizer.getVenue());
 
             organizerRepository.save(newOrgani);
 
