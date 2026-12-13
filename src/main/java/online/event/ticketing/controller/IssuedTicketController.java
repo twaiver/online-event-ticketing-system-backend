@@ -68,7 +68,7 @@ public class IssuedTicketController {
     public ResponseEntity<?> deleteIssued(@PathVariable UUID id) {
         String delString = issuedTicketService.deleteIssued(id);
 
-        if(delString.equals("The issue with that id does not exist")) {
+        if(delString.equals("The issued ticket with that id does not exist")) {
             return new ResponseEntity<>(delString, HttpStatus.valueOf(404));
         } else {
             return new ResponseEntity<>(delString, HttpStatus.OK);

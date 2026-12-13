@@ -67,7 +67,7 @@ public class IssuedTicketService {
             issuedTicketRepository.deleteById(id);
             return "Issued ticket deleted successfully";
         } else {
-            return "The issue with that id does not exist";
+            return "The issued ticket with that id does not exist";
         }
     }
 
