@@ -30,10 +30,10 @@ public class IssuedTicketController {
     public ResponseEntity<?> saveIssue(@RequestParam("ticketOrderId") UUID id, @RequestBody IssuedTicket ticket) {
         String result = issuedTicketService.saveIssue(id, ticket);
 
-        if (result.equals("the ticket order with that id does not exit")) {
+        if (result.equals("The ticket order with that id does not exist")) {
             return new ResponseEntity<>(result, HttpStatus.valueOf(404));
-        } else if (result.equals("The issue tickets are only for PAID ticket orders")) {
-            return new ResponseEntity<>(result, HttpStatus.valueOf(404));
+        } else if (result.equals("Issued tickets are only for PAID ticket orders")) {
+            return new ResponseEntity<>(result, HttpStatus.valueOf(400));
         } else {
             return new ResponseEntity<>(result, HttpStatus.valueOf(201));
         }

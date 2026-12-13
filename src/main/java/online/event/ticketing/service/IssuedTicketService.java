@@ -34,10 +34,10 @@ public class IssuedTicketService {
                 issuedTicketRepository.save(issuedTicket);
                 return "Issued ticket saved successfully";
             } else {
-            return "The issue tickets are only for PAID ticket orders";
+            return "Issued tickets are only for PAID ticket orders";
             }
         } else {
-            return "the ticket order with that id does not exit";
+            return "The ticket order with that id does not exist";
         }
 
 
